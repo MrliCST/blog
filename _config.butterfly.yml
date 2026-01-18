@@ -11,27 +11,25 @@
 
 nav:
   # Navigation bar logo image
+  enable: ture
   logo:
   display_title: true
   display_post_title: true
   # Whether to fix navigation bar
-  fixed: false
-
+  fixed: true
+  
 menu:
   首页: / || fas fa-home
-  导航:
-    友链: /links/ || fas fa-link
-  休闲:
-    留言板: /messageboard/ || fas fa-comments
-  百宝箱:
-    标签云: /tags/ || fas fa-tags
-    归档: /archives/ || fas fa-archive
-  社交:
-    朋友圈: /moments/ || fas fa-user-friends
-    留言板: /messageboard/ || fas fa-book
-    友人帐: /links/ || fas fa-link
-  个人:
-    关于: /about/ || fas fa-user
+  时间轴: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  分类: /categories/ || fas fa-folder-open
+  清单||fas fa-list:
+    音乐: /music/ || fas fa-music
+    照片: /Gallery/ || fas fa-images
+  友链: /link/ || fas fa-link
+  关于: /about/ || fas fa-heart
+
+
 
 # --------------------------------------
 # Code Blocks Settings
@@ -43,7 +41,7 @@ code_blocks:
   macStyle: false
   # Code block height limit (unit: px)
   height_limit: false
-  word_wrap: false
+  word_wrap: true
 
   # Toolbar
   copy: true
@@ -122,7 +120,7 @@ error_img:
 
 # A simple 404 page
 error_404:
-  enable: false
+  enable: ture
   subtitle: 'Page Not Found'
   background: /img/error-page.png
 
@@ -264,6 +262,7 @@ noticeOutdate:
   message_next: days since the last update, the content of the article may be outdated.
 
 # --------------------------------------
+
 # Footer Settings
 # --------------------------------------
 footer:
@@ -275,8 +274,15 @@ footer:
   copyright:
     enable: true
     version: true
-  custom_text: "<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener\">冀ICP备2025140778号-1</a>"
-
+  custom_text: |
+    <div class="footer-links">
+      <a href="/privacy/" target="_blank" rel="nofollow noopener">隐私政策</a> | 
+      <a href="/cookies/" target="_blank" rel="nofollow noopener">Cookies政策</a> | 
+      <a href="/copyright/" target="_blank" rel="nofollow noopener">版权协议</a>
+    </div>
+    <div class="footer-icp">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">冀ICP备2025140778号-1</a>
+    </div>
 # --------------------------------------
 # Aside Settings
 # --------------------------------------
@@ -997,7 +1003,7 @@ pjax:
 
 # Inject the css and script (aplayer/meting)
 aplayerInject:
-  enable: false
+  enable: true
   per_page: true
 
 # Snackbar - Toast Notification
@@ -1066,7 +1072,7 @@ inject:
   head:
     # - <link rel="stylesheet" href="/xxx.css">
   bottom:
-    # - <script src="xxxx"></script>
+    - <div class="aplayer no-destroy" data-id="60198" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
@@ -1128,7 +1134,7 @@ CDN:
     # prismjs_autoloader:
     # prismjs_js:
     # prismjs_lineNumber_js:
-    # pjax:
+      pjax:true
     # sharejs:
     # sharejs_css:
     # snackbar:

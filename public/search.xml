@@ -4,6 +4,45 @@
   
     
     <entry>
+      <title>Spring Boot 常用注解速查表</title>
+      <link href="/2026/01/18/java-SpringBoot-01/"/>
+      <url>/2026/01/18/java-SpringBoot-01/</url>
+      
+        <content type="html"><![CDATA[<p>Spring Boot 注解速查表<br>📋 常用注解功能速查<br>🎯 控制器声明注解<br>注解位置主要功能常用属性<br>@Controller类声明为MVC控制器，返回视图-<br>@RestController类声明为REST控制器，返回JSON-<br>@RequestMapping类&#x2F;方法请求路径映射value, method, produces, consumes<br>@GetMapping方法处理GET请求value, produces<br>@PostMapping方法处理POST请求value, consumes<br>@PutMapping方法处理PUT请求value<br>@DeleteMapping方法处理DELETE请求value<br>@PatchMapping方法处理PATCH请求value<br>🔧 参数处理注解<br>注解位置主要功能常用属性<br>@PathVariable参数获取URL路径参数value, required<br>@RequestParam参数获取查询参数value, required, defaultValue<br>@RequestBody参数获取请求体(JSON&#x2F;XML)required<br>@RequestHeader参数获取请求头value, required<br>@CookieValue参数获取Cookie值value, required<br>✅ 数据验证注解<br>注解位置主要功能常用属性<br>@Valid参数JSR-303验证注解-<br>@Validated参数&#x2F;类Spring验证，支持分组value<br>@NotNull字段字段不能为null-<br>@NotEmpty字段集合&#x2F;字符串不能为空-<br>@Size字段字符串&#x2F;集合大小限制min, max<br>@Email字段邮箱格式验证-<br>📤 响应处理注解<br>注解位置主要功能常用属性<br>@ResponseBody方法返回值序列化为响应体-<br>@ResponseStatus方法&#x2F;异常类设置HTTP状态码value, reason<br>ResponseEntity返回值灵活构建响应状态码、头、体<br>🌐 跨域处理注解<br>注解位置主要功能常用属性<br>@CrossOrigin类&#x2F;方法配置CORS跨域origins, methods, maxAge<br>📚 Swagger文档注解<br>注解位置主要功能常用属性<br>@Api类控制器描述tags, value, description<br>@ApiOperation方法接口方法描述value, notes, response<br>@ApiParam参数参数描述value, required, example<br>@ApiModel模型类模型类描述description, value<br>@ApiModelProperty字段模型字段描述value, required, example<br>🔩 其他重要注解<br>注解位置主要功能常用属性<br>@InitBinder方法数据绑定初始化-<br>@ModelAttribute方法&#x2F;参数模型属性处理value<br>@SessionAttributes类Session属性管理value<br>@RestControllerAdvice类全局异常处理-<br>@ExceptionHandler方法异常处理方法value<br>@Autowired字段&#x2F;构造器&#x2F;方法依赖注入required<br>@Component类声明为Spring组件value<br>@Service类声明为业务层组件value<br>@Repository类声明为数据访问组件value<br>@Configuration类声明为配置类-<br>@Bean方法声明Beanname, initMethod<br>@Value字段注入配置文件值value<br>🎨 Lombok实用注解<br>注解主要功能示例<br>@Data自动生成getter&#x2F;setter&#x2F;toString等@Data public class User {}<br>@Getter自动生成getter方法@Getter private String name;<br>@Setter自动生成setter方法@Setter private String name;<br>@ToString自动生成toString方法@ToString(callSuper&#x3D;true)<br>@EqualsAndHashCode自动生成equals和hashCode@EqualsAndHashCode(callSuper&#x3D;true)<br>@NoArgsConstructor生成无参构造器@NoArgsConstructor<br>@AllArgsConstructor生成全参构造器@AllArgsConstructor<br>@Builder生成建造者模式@Builder public class User {}<br>@Slf4j自动生成日志记录器@Slf4j public class UserService {}<br>@SneakyThrows偷偷抛出异常@SneakyThrows public void method() {}<br>💡 核心注解详解<br>@Autowired - 依赖注入<br>功能：自动装配Bean，实现依赖注入</p><p>java<br>&#x2F;&#x2F; 传统方式<br>private UserService userService &#x3D; new UserServiceImpl();</p><p>&#x2F;&#x2F; @Autowired方式<br>@Autowired<br>private UserService userService;<br>三种注入方式：</p><p>字段注入（最常用）</p><p>构造器注入（推荐）</p><p>Setter方法注入</p><p>@Slf4j - 简化日志<br>功能：自动生成日志记录器，无需手动声明</p><p>java<br>@Slf4j<br>public class UserService {<br>    public void createUser() {<br>        log.info(“创建用户开始”);<br>        &#x2F;&#x2F; 业务逻辑<br>        log.debug(“用户参数：{}”, user);<br>        log.warn(“警告信息”);<br>        log.error(“错误信息”, exception);<br>    }<br>}<br>🚀 开发建议与最佳实践<br>RESTful设计规范<br>方面建议示例&#x2F;说明<br>HTTP方法使用合适的HTTP方法GET-查询, POST-新增, PUT-更新, DELETE-删除<br>资源命名使用复数名词&#x2F;users 而不是 &#x2F;user<br>嵌套资源合理设计嵌套关系&#x2F;users&#x2F;{userId}&#x2F;orders&#x2F;{orderId}<br>版本控制API版本控制&#x2F;api&#x2F;v1&#x2F;users, &#x2F;api&#x2F;v2&#x2F;users<br>响应统一规范<br>方面建议示例&#x2F;说明<br>响应格式统一响应格式{“code”:200, “msg”:”成功”, “data”:{}}<br>响应包装使用包装类Result<T> 包装所有响应<br>状态码合理使用HTTP状态码200-成功, 400-参数错误, 401-未授权, 500-服务器错误<br>向后兼容新版本尽量兼容旧版本避免破坏性变更<br>参数处理规范<br>方面建议示例&#x2F;说明<br>必需参数标注required@RequestParam(required &#x3D; true)<br>默认值提供默认值@RequestParam(defaultValue &#x3D; “1”)<br>复杂参数使用DTO避免方法参数过多<br>参数验证双重验证前端验证+后端验证<br>异常处理规范<br>方面建议示例&#x2F;说明<br>统一处理使用全局异常处理@RestControllerAdvice<br>自定义异常区分业务异常BusinessException<br>日志记录关键异常记录详细日志记录请求参数、异常堆栈<br>API文档规范<br>方面建议示例&#x2F;说明<br>文档工具使用Swagger&#x2F;OpenAPI自动生成API文档<br>接口描述详细描述接口功能说明接口功能、参数、返回值<br>及时更新代码变更同步更新文档保持文档与实际一致<br>安全考虑<br>方面建议示例&#x2F;说明<br>XSS防护参数验证防XSS对用户输入进行过滤<br>信息脱敏敏感信息脱敏密码、手机号等不直接返回<br>权限控制使用权限注解@PreAuthorize, @Secured<br>性能优化<br>方面建议示例&#x2F;说明<br>职责分离Controller只处理请求业务逻辑放在Service层<br>合理缓存频繁查询数据使用缓存Redis缓存热点数据<br>分页查询大数据使用分页PageHelper或JPA分页<br>异步处理耗时操作异步化@Async注解<br>代码规范<br>方面建议示例&#x2F;说明<br>单一职责方法只做一件事避免方法过长<br>合理命名见名知意getUserById, createUser<br>日志记录关键操作记录日志记录请求参数和结果<br>常量定义使用常量定义路径public static final String API_PREFIX &#x3D; “&#x2F;api&#x2F;v1”<br>测试规范<br>方面建议示例&#x2F;说明<br>单元测试测试Controller方法覆盖边界条件<br>集成测试测试完整流程模拟真实请求<br>Mock测试使用MockMvc模拟请求测试HTTP接口<br>测试覆盖率保持高测试覆盖率80%以上覆盖<br>可维护性<br>方面建议示例&#x2F;说明<br>注释清晰添加必要注释方法功能、参数说明<br>模块化设计按功能模块组织Controller按业务划分<br>配置外部化路径前缀配置化application.yml配置<br>监控日志记录访问日志记录请求URL、参数、响应时间<br>🎯 总结要点<br>核心原则<br>简洁明了：注解让代码更简洁，减少样板代码</p><p>约定优于配置：遵循Spring Boot的默认约定</p><p>关注点分离：Controller只负责请求响应，业务逻辑放在Service层</p><p>实用技巧<br>使用Lombok：减少getter&#x2F;setter等样板代码</p><p>统一异常处理：使用@RestControllerAdvice统一处理异常</p><p>统一响应格式：使用包装类统一API响应格式</p><p>参数验证：前端+后端双重验证保证数据安全</p><p>接口文档：使用Swagger自动生成API文档</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Java </category>
+          
+          <category> Spring Boot </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 注解 </tag>
+            
+            <tag> 速查表 </tag>
+            
+            <tag> 开发规范 </tag>
+            
+            <tag> RESTful </tag>
+            
+            <tag> Swagger </tag>
+            
+            <tag> Lombok </tag>
+            
+            <tag> Spring MVC </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Java流程控制语句</title>
       <link href="/2026/01/17/java-basics-03/"/>
       <url>/2026/01/17/java-basics-03/</url>
@@ -85,13 +124,35 @@
     
     
     <entry>
-      <title>Hello World</title>
-      <link href="/2026/01/17/hello-world/"/>
-      <url>/2026/01/17/hello-world/</url>
+      <title>MyBatis 命名规范与映射规则详解</title>
+      <link href="/2024/01/19/java-MyBatis-01/"/>
+      <url>/2024/01/19/java-MyBatis-01/</url>
       
-        <content type="html"><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
+        <content type="html"><![CDATA[<p>MyBatis 命名规范与映射规则<br>🎯 核心原则<br>在 MyBatis XML 中：</p><p>所有引用 Java 对象的地方 → 使用驼峰属性名</p><p>所有写 SQL 列名的地方 → 使用数据库列名</p><p>🏗️ 命名规范映射表<br>位置命名规范示例作用说明<br>Java 类字段驼峰命名idNumber代码中的变量名<br>Getter 方法驼峰命名getIdNumber()MyBatis 调用的方法<br>数据库列名下划线命名id_number数据库存储的列名<br>MyBatis test 条件驼峰命名idNumber调用 getter 方法<br>MyBatis #{} 参数驼峰命名#{idNumber}获取参数值<br>⚙️ 三种映射方式</p><ol><li>自动驼峰转换（最简单）<br>yaml</li></ol><h1 id="application-yml"><a href="#application-yml" class="headerlink" title="application.yml"></a>application.yml</h1><p>mybatis:<br>  configuration:<br>    map-underscore-to-camel-case: true<br>效果：自动将 user_name → userName</p><ol start="2"><li>手动配置 ResultMap（最灵活）<br>xml<resultMap id="userMap" type="User"> <result column="id_number" property="idNumber"/> <result column="user_name" property="userName"/> <result column="create_time" property="createTime"/></resultMap></li><li>注解配置（最简洁）<br>java<br>@Results({<br> @Result(column &#x3D; “id_number”, property &#x3D; “idNumber”),<br> @Result(column &#x3D; “user_name”, property &#x3D; “userName”)<br>})<br>💡 最佳实践示例<br>XML 文件写法<br>xml<!-- SELECT 语句：数据库列名 --><select id="selectUser" resultMap="userMap"> SELECT id_number, user_name, email FROM user WHERE  <!-- test 条件：Java属性名 --> <if test="userName != null">     user_name = #{userName}  <!-- #{参数}：Java属性名 --> </if></select></li></ol><!-- INSERT 语句 --><insert id="insertUser">    INSERT INTO user (id_number, user_name, email)    VALUES (#{idNumber}, #{userName}, #{email})</insert><!-- UPDATE 语句 --><update id="updateUser">    UPDATE user    SET user_name = #{userName}  <!-- 左边数据库列名，右边Java属性名 -->    WHERE id_number = #{idNumber}</update>❓ 常见问题解答Q: 为什么 MyBatis 不用数据库列名？A: MyBatis 操作的是 Java 对象，它通过反射调用对象的 getter/setter 方法，不知道数据库列名。<p>Q: 为什么不能直接使用下划线？<br>A: MyBatis 默认按照 Java Bean 规范工作，只能识别驼峰命名的方法。但可以通过配置开启自动转换。</p><p>Q: 什么时候需要手动配置映射？<br>A: 当存在以下情况时：</p><p>字段名完全不规则（如：user_id → uid）</p><p>需要复杂类型转换（如：日期格式、加密字段）</p><p>关联查询需要自定义映射</p><p>Q: 如何选择映射方式？<br>场景推荐方式优点<br>新项目，命名规范自动驼峰转换零配置，最简洁<br>旧项目改造ResultMap灵活，兼容性强<br>简单查询注解代码集中，无需XML<br>⚠️ 注意事项<br>XML 中注意大小写：#{userId} 对应 getUserId()，不是 getUserid()</p><p>数据库关键字：如果列名是 SQL 关键字，需要用反引号包裹</p><p>sql<br>SELECT <code>order</code>, <code>desc</code> FROM table  – 正确<br>SELECT order, desc FROM table      – 错误<br>性能考虑：复杂的 ResultMap 会影响解析性能，但通常可以忽略</p><p>🔧 调试技巧</p><ol><li>检查映射是否正确<br>xml<!-- 开启 MyBatis 日志 --><setting name="logImpl" value="STDOUT_LOGGING"/></li><li>常见错误排查<br>java<br>&#x2F;&#x2F; 错误：属性名写错</li></ol><p>#{user_name}  &#x2F;&#x2F; ❌ 应该用 #{userName}</p><p>&#x2F;&#x2F; 错误：数据库列名写错<br>user_name &#x3D; #{userName}  &#x2F;&#x2F; ✅<br>username &#x3D; #{userName}   &#x2F;&#x2F; ❌ 如果数据库列名是 user_name<br>3. 验证 SQL 生成<br>sql<br>– 查看 MyBatis 实际执行的 SQL<br>– 可以在日志中看到：<br>– &#x3D;&#x3D;&gt;  Preparing: SELECT id_number FROM user WHERE user_name &#x3D; ?<br>– &#x3D;&#x3D;&gt; Parameters: zhangsan(String)<br>📝 总结要点<br>场景使用什么示例<br>SELECT&#x2F;UPDATE&#x2F;WHERE 列名数据库列名user_name, id_number<br>Java 对象引用驼峰属性名#{userName}, #{idNumber}<br>动态 SQL 条件判断驼峰属性名<if test="userName != null"><br>返回结果映射根据配置方式决定自动转换或 ResultMap<br>记住一个简单的口诀：”左边数据库，右边 Java 驼峰”。即在等号&#x2F;赋值符左边用数据库列名，右边用 Java 驼峰属性名。</p>]]></content>
       
       
+      <categories>
+          
+          <category> Java </category>
+          
+          <category> 持久层框架 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> MyBatis </tag>
+            
+            <tag> ORM </tag>
+            
+            <tag> 命名规范 </tag>
+            
+            <tag> 数据库 </tag>
+            
+            <tag> 开发技巧 </tag>
+            
+        </tags>
       
     </entry>
     

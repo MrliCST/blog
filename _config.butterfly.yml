@@ -282,6 +282,8 @@ footer:
     </div>
     <div class="footer-icp">
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">冀ICP备2025140778号-1</a>
+      <img src="source\img\备案图标.png" alt="ICP备案图标" style="vertical-align: middle; margin-right: 5px; width: 16px; height: 16px;">
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=13058102006859" rel="noreferrer" target="_blank">冀公网安备13058102006859号</a>
     </div>
 # --------------------------------------
 # Aside Settings

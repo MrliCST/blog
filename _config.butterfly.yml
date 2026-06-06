@@ -1072,11 +1072,12 @@ css_prefix: true
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 inject:
   head:
-    - "<style>#live2d-widget{position:fixed!important;bottom:0!important;right:0!important;z-index:9999!important;pointer-events:auto!important}#live2d-widget canvas{display:block!important;width:150px!important;height:300px!important}</style>"
+    - "<style>#live2d-widget{position:fixed!important;bottom:0!important;right:0!important;z-index:9999!important;pointer-events:auto!important}#live2d-widget canvas{display:block!important;width:200px!important;height:400px!important}</style>"
   bottom:
     - <div class="aplayer no-destroy" data-id="60198" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div>
+    - "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.css\"/>"
     - "<script src=\"https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js\"></script>"
-    - "<script>L2Dwidget.init({'model': {'jsonPath': 'https://cdn.jsdelivr.net/gh/kasisama/live2d-widget-model-rem@master/assets/rem.model.json'}, 'display': {'superSample': 2, 'position': 'right', 'width': 150, 'height': 300, 'hOffset': 0, 'vOffset': 0}, 'mobile': {'show': true, 'scale': 0.5}, 'react': {'opacity': 0.7}});</script>"
+    - "<script>L2Dwidget.init({model:{jsonPath:'https://cdn.jsdelivr.net/gh/kasisama/live2d-widget-model-rem@master/assets/rem.model.json'},display:{superSample:2,position:'right',width:200,height:400,hOffset:0,vOffset:0},mobile:{show:true,scale:0.5},react:{opacity:0.8}});</script>"
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

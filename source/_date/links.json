@@ -29,7 +29,14 @@
                 "avatar": "https://avatars.githubusercontent.com/u/16351105?v=4",
                 "descr": "Butterfly 主题作者",
                 "siteshot": "https://api.iowen.cn/favicon/butterfly.js.org.png"
-            }
-        ]
+                },
+                {
+                "name": "Keyon Blog",
+                "link": "https://blog.openingclouds.xyz/",
+                "avatar": "https://blog.openingclouds.xyz/favicon.ico",
+                "descr": "在云层之上，记录技术、效率与生活。",
+                "siteshot": "https://api.iowen.cn/favicon/blog.openingclouds.xyz.png"
+                }
+                ]
     }
 ]
